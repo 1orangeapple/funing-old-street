@@ -241,8 +241,8 @@ footer .hint{font-family:var(--sans);font-size:10.5px;color:var(--ink-3);margin-
 @keyframes rip{from{width:8px;height:8px;opacity:.9}to{width:220px;height:220px;opacity:0}}
 .stele-text{
   writing-mode:vertical-rl;text-orientation:upright;
-  height:250px;margin:28px 0 10px;padding:14px 14px;
-  font-size:13.5px;line-height:2.05;letter-spacing:.1em;color:var(--ink-2);
+  height:290px;margin:24px 0 10px;padding:16px 12px;
+  font-size:13px;line-height:1.95;letter-spacing:.05em;color:var(--ink-2);
   border-right:2px solid var(--red);border-left:1px solid var(--line);
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   background:rgba(255,255,255,.32);
@@ -317,6 +317,12 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 }
 .dot:hover{background:var(--red);transform:scale(1.08)}
 .dot.done{background:rgba(59,81,69,.85);box-shadow:0 0 0 4px rgba(59,81,69,.14)}
+.dot--ring{
+  width:26px;height:26px;margin:-13px 0 0 -13px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.92);box-shadow:0 0 0 4px rgba(0,0,0,.12);
+}
+.dot--ring:hover{background:rgba(151,56,44,.85);border-color:rgba(255,255,255,.95)}
+.dot--ring.done{background:rgba(59,81,69,.8);border-color:rgba(255,255,255,.6);box-shadow:0 0 0 4px rgba(0,0,0,.12)}
 .hotpanel{border:1px solid var(--line);border-top:none;padding:18px 18px;min-height:96px;background:rgba(255,255,255,.36)}
 .hotpanel p{margin:0;font-size:14.5px;line-height:2;color:var(--ink-2)}
 .hotpanel .t{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--red);display:block;margin-bottom:8px}
@@ -533,13 +539,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 
 <!-- ===== 八 ===== -->
 <div class="chapter"><b>甜的</b><i></i><span>08</span></div>
-<p>路边一个摊子，蓝白花的布，铁盘里排着一串串：桑葚的、青提的、草莓的。糖壳在太阳下面发亮，像刚从水里捞出来。</p>
+<p>路边一个摊子，蓝白花的布，铁盘里排着一串串，黑的、绿的、红的。糖壳在太阳下面发亮，像刚从水里捞出来。</p>
 <p>我买了两串。老板说，小心，粘牙。</p>
 <p>很甜。甜到我站在巷子中间，一时想不起接下来要去哪儿。后来我一边走一边吃，糖在嘴里化开的那个瞬间，这条街忽然变得很近，近得像我家楼下。<span class="tap" data-scene="food">甜的</span>东西，好像都有这个本事。</p>
 
 <figure class="fig-center reveal">
-  <img src="assets/10-skewers.jpg" alt="街边摊上的桑葚串、青提串和草莓串">
-  <figcaption><s>09</s>桑葚的、青提的、草莓的，都裹着糖</figcaption>
+  <img src="assets/10-skewers.jpg" alt="街边摊上的糖串，三种颜色">
+  <figcaption><s>09</s>黑的、绿的、红的，都裹着糖</figcaption>
 </figure>
 
 <!-- ===== 终 ===== -->
@@ -643,7 +649,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 
       <p style="margin-top:22px">我把脸贴近墙，一个字一个字念。念到“社兴工重修”的时候，忽然想到：重修是需要钱的，钱是很多户人家凑的。凑钱的人，也不认识井以后会遇到谁。</p>
       <p>一口井能留下的东西，比一口井多。</p>
-      <p class="note">说明：碑文字迹有多处风化，上面这一段是照碑面可辨的字句整理的，不做补写。</p>
     </div>
   </section>
 
@@ -802,10 +807,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
       <p class="dek">铁盘里三种。点一串，看我当时怎么想的。</p>
 
       <div class="hotstage" id="foodStage">
-        <img src="assets/10-skewers.jpg" alt="桑葚串、青提串、草莓串">
-        <button class="dot" data-i="0" style="left:26%;top:66%">桑</button>
-        <button class="dot" data-i="1" style="left:74%;top:44%">提</button>
-        <button class="dot" data-i="2" style="left:90%;top:26%">莓</button>
+        <img src="assets/10-skewers.jpg" alt="街边摊上的糖串">
+        <button class="dot dot--ring" data-i="0" style="left:26%;top:66%" aria-label="第一串"></button>
+        <button class="dot dot--ring" data-i="1" style="left:74%;top:44%" aria-label="第二串"></button>
+        <button class="dot dot--ring" data-i="2" style="left:90%;top:26%" aria-label="第三串"></button>
       </div>
       <div class="hotpanel" id="foodPanel">
         <span class="t">糖 串 手 记</span>
@@ -1199,9 +1204,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 
   /* ===== 场景 08：糖串 ===== */
   var foodTexts = [
-    '桑葚串，颜色最黑，糖壳最脆。咬下去先酸，酸完才甜，甜得很短。我买了一串，走两步就吃完了。',
-    '青提串，果肉是水做的，糖咬开之后满口凉。老板说这个最贵，因为它最难裹糖。',
-    '草莓串，最上相，也最容易掉。我举着它拍了三张照片，糖开始化，沿着竹签往下淌。'
+    '黑的那串，糖壳最厚，颜色深得发亮。咬下去先酸，酸完才甜，甜得很短。我买了一串，走两步就吃完了。',
+    '绿的那串，果肉像水做的，糖一咬开，满口凉。',
+    '红的那串最上相，也最容易掉。我举着它拍了三张照片，糖开始化，沿着竹签往下淌。'
   ];
   $$('#foodStage .dot').forEach(function(dot){
     dot.addEventListener('click', function(){
